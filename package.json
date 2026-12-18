@@ -1,0 +1,16 @@
+{
+  "name": "chan-mai-koey",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ฉันไม่เคย - เกมปาร์ตี้ออนไลน์เล่นหลายคน",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

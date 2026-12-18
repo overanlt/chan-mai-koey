@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ฉันไม่เคย</title>
+<meta name="claude:search" content="เกมปาร์ตี้ออนไลน์ 'ฉันไม่เคย' (Never Have I Ever) เล่นหลายคนผ่านรหัสห้อง ระบบสุ่มคำถาม ผู้เล่นกดเคยหรือไม่เคยแบบลับ ใครเคยเสียหัวใจ 1 ดวง หัวใจหมดก่อนแพ้ มีหมวดคำถาม จับเวลา โล่กันดาเมจ คำถามลับจากเพื่อน และอีโมจิรีแอค หน้าตาโทนแดงสด ตัวอักษร Kanit การ์ดสีขาว">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ec3b2b,#4a0f09);--bg2:light-dark(#c92a1c,#2e0805);--card:light-dark(#fff,#1d0a07);--ink:light-dark(#24110d,#fde9e4);--mute:light-dark(#86625b,#c9a39b);--line:light-dark(#f1ddd8,#3d1914);--soft:light-dark(#fff3f0,#2a100c);--acc:#ffe14a;--hit:light-dark(#e2321f,#ff6a55);--ok:light-dark(#178553,#52d39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:#fff;font:17px/1.5 Kanit,"Noto Sans Thai",Tahoma,system-ui,sans-serif;overflow-x:clip}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px max(16px,calc(50% - 600px))}
+.logo{font-weight:800;font-size:clamp(20px,5vw,24px);line-height:1;display:flex;align-items:center;gap:8px;margin-right:auto;color:#fff;background:none;padding:0;min-height:0}
+.logo svg{width:28px;height:28px;fill:var(--acc)}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg2);color:#fff;border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
+main{max-width:1240px;margin:0 auto;padding:4px max(16px,calc(50% - 600px)) 56px}
+.wrap{max-width:760px;margin:0 auto}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:800}
+p{margin:0}
+.card{background:var(--card);color:var(--ink);border-radius:26px;padding:clamp(18px,4vw,28px);box-shadow:0 14px 0 var(--bg2)}
+.card+.card,.stack>*+*{margin-top:22px}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 18px;font-weight:600;color:inherit;background:none}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btn{background:var(--ink);color:var(--card)}
+.btn.acc{background:var(--acc);color:#24110d}
+.btn.red{background:var(--hit);color:#fff}
+.btn.line{background:transparent;box-shadow:inset 0 0 0 2px var(--line);color:var(--ink)}
+.btn.wide{width:100%;font-size:19px;min-height:56px}
+.sm{min-height:44px;padding:6px 14px;font-size:15px}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:11px 14px;width:100%}
+textarea{resize:vertical;min-height:52px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input:focus-visible,textarea:focus-visible{outline:none;border-color:var(--hit)}
+label{display:block;font-weight:600}
+label input{margin-top:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>input{flex:1 1 160px}
+.mute{color:var(--mute);font-size:15px}
+.err{min-height:1.5em;color:var(--hit);font-weight:600;margin-top:10px}
+.or{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:15px;margin:18px 0 10px}
+.or::before,.or::after{content:"";flex:1;height:2px;background:var(--line)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(8px,3vw,36px) 0 clamp(24px,4vw,44px)}
+.hero h1{font-size:clamp(48px,9vw,96px);letter-spacing:-.02em}
+.hero .lead{font-size:clamp(17px,2.2vw,21px);margin:14px 0 24px;max-width:34em;opacity:.95}
+.deck{position:relative;height:clamp(250px,36vw,380px)}
+.deck .c{position:absolute;left:50%;top:50%;width:min(270px,70%);aspect-ratio:3/4;background:#fff;color:#24110d;border-radius:22px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 12px 0 var(--bg2);transform:translate(-50%,-50%) rotate(var(--r)) translateX(var(--x))}
+.deck .c small{font-weight:600;color:#c92a1c;font-size:15px}
+.deck .c b{font-size:clamp(20px,2.6vw,28px);line-height:1.15}
+.deck .c .hs{display:flex;gap:4px}
+.deck .c .hs svg{width:22px;height:22px;fill:#ec3b2b}
+.deck .c:nth-child(1){--r:-12deg;--x:-44%;background:var(--acc)}
+.deck .c:nth-child(2){--r:9deg;--x:42%}
+.deck .c:nth-child(3){--r:-2deg;--x:0%}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:34px}
+.how div{background:var(--bg2);border-radius:20px;padding:18px}
+.how b{display:block;font-size:19px;margin-bottom:4px;color:var(--acc)}
+.how p{font-size:15px;opacity:.95}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.deck{order:-1;height:230px}}
+/* lobby */
+.code{font-size:clamp(44px,10vw,68px);font-weight:800;letter-spacing:.08em;line-height:1}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;align-items:start;margin-top:22px}
+.grid2>.card{margin-top:0}
+.set{display:grid;gap:18px}
+.set h3{font-size:17px;margin-bottom:8px;font-weight:600}
+.step{display:flex;align-items:center;gap:12px}
+.step b{font-size:34px;min-width:2ch;text-align:center}
+.step button{width:48px;padding:0;font-size:24px}
+.tog{background:var(--soft);box-shadow:inset 0 0 0 2px var(--line);color:var(--ink);min-height:44px;padding:6px 14px;font-size:15px}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--card);box-shadow:none}
+.qs{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.qs li{display:flex;gap:8px;align-items:center;background:var(--soft);border-radius:12px;padding:4px 4px 4px 12px;font-size:15px}
+.qs li span{flex:1}
+.qs button{min-height:40px;padding:4px 10px;color:var(--mute)}
+/* board */
+.board{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
+.pl{background:var(--soft);color:var(--ink);border-radius:16px;padding:10px 12px;display:grid;gap:2px;position:relative}
+.pl .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl .st{font-size:13px;color:var(--mute)}
+.pl.me{box-shadow:inset 0 0 0 2px var(--hit)}
+.pl.out{opacity:.5}
+.pl.off .nm::after{content:" · หลุด";font-weight:400;color:var(--mute);font-size:13px}
+.pl .tag{position:absolute;right:8px;top:8px;font-size:12px;background:var(--acc);color:#24110d;border-radius:999px;padding:0 8px;font-weight:600}
+.pl .tag.bad{background:var(--hit);color:#fff}
+.pl .tag.sh{background:var(--ok);color:#fff}
+.hs{display:flex;gap:2px;flex-wrap:wrap;align-items:center;font-size:14px;font-weight:600}
+.h{width:18px;height:18px;fill:var(--line)}
+.h.on{fill:var(--hit)}
+.ok{color:var(--ok);font-weight:600}
+/* question */
+.top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.top .grow{margin-right:auto}
+.timer{font-variant-numeric:tabular-nums;background:var(--acc);color:#24110d}
+.timer.low{background:#fff;color:var(--hit)}
+.qcard{text-align:center;padding:clamp(26px,6vw,48px) clamp(18px,4vw,36px)}
+.qcard .pre{font-size:clamp(20px,3vw,26px);font-weight:600;color:var(--hit)}
+.qcard .q{font-size:clamp(30px,6vw,50px);font-weight:800;line-height:1.12;margin:6px 0 10px;overflow-wrap:anywhere}
+.qcard .src{font-size:14px;color:var(--mute)}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.ans button{min-height:96px;border-radius:20px;font-size:clamp(24px,5vw,32px);font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1}
+.ans button small{font-size:14px;font-weight:500;opacity:.85}
+.ans .yes{background:var(--hit);color:#fff}
+.ans .no{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.ans button[aria-pressed=true]{outline:4px solid var(--acc);outline-offset:3px;transform:scale(1.02)}
+.ans.dim button[aria-pressed=false]{opacity:.55}
+.shield{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:16px}
+.shield svg{width:20px;height:20px;fill:currentColor}
+.note{text-align:center;margin-top:14px}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.rx{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:18px 0 6px}
+.rx button{font-size:26px;min-width:52px;min-height:52px;padding:0;background:var(--bg2);border-radius:999px}
+.sec{margin-top:22px}
+.sec>h3{font-size:18px;margin-bottom:10px;color:#fff}
+/* reveal */
+.big{font-size:clamp(34px,7vw,58px);text-align:center;margin:4px 0 6px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:20px}
+.col h3{font-size:17px;margin-bottom:8px}
+.col ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.col li{background:var(--soft);border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:600}
+.col li em{font-style:normal;font-size:14px;font-weight:600}
+.col.y li{background:light-dark(#ffe9e5,#3d130d)}
+.minus{color:var(--hit)}
+/* over */
+.win{text-align:center}
+.win svg{width:72px;height:72px;fill:var(--acc);filter:drop-shadow(0 4px 0 #c9a400)}
+.rank{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px;counter-reset:r}
+.rank li{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:14px;padding:10px 14px;font-weight:600}
+.rank li::before{counter-increment:r;content:counter(r);font-size:22px;font-weight:800;min-width:1.4em;color:var(--hit)}
+.rank li span{margin-right:auto}
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:18px}
+.awards div{background:var(--acc);color:#24110d;border-radius:18px;padding:14px}
+.awards b{display:block;font-size:18px}
+.banner{background:var(--acc);color:#24110d;text-align:center;font-weight:600;padding:8px 16px}
+.center{text-align:center}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.fl{position:absolute;bottom:-60px;display:flex;flex-direction:column;align-items:center;animation:up 2.6s ease-out forwards}
+.fl b{font-size:42px;line-height:1}
+.fl i{font-style:normal;font-size:13px;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:0 8px;margin-top:2px;white-space:nowrap}
+@keyframes up{to{transform:translateY(-75vh);opacity:0}}
+.fresh .pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.fresh .col.y li{animation:shake .5s .25s both}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+@media(prefers-reduced-motion:reduce){.fresh .pop,.fresh .col.y li{animation:none}.fl{animation:fade 2s forwards;bottom:20%}@keyframes fade{to{opacity:0}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="ht" viewBox="0 0 24 24"><path d="M12 21.3s-7.6-4.7-9.7-9.4C.8 8.4 3 4.4 6.8 4.4c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 6 4 4.5 7.5-2.1 4.7-9.7 9.4-9.7 9.4z"/></symbol>
+<symbol id="sd" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/></symbol>
+<symbol id="cr" viewBox="0 0 24 24"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5L3 7zm2 13h14v2H5z"/></symbol>
+</svg>
+<div id="conn"></div>
+<header id="hd"><button class="logo" data-act="home" aria-label="ฉันไม่เคย หน้าแรก"><svg><use href="#ht"/></svg>ฉันไม่เคย</button></header>
+<main id="app">
+<section class="hero">
+<div><h1>ฉันไม่เคย</h1><p class="lead">เกมปาร์ตี้สารภาพความจริง ระบบสุ่มคำถาม ทุกคนกดคำตอบแบบลับ ใครเคยเสียหัวใจ 1 ดวง หัวใจหมดก่อนแพ้</p></div>
+</section>
+</main>
+<div id="fx" aria-hidden="true"></div>
+<script>
+{
+// ---------------- คำถาม ----------------
+const CATS={
+gen:{n:'ทั่วไป',q:['โกหกว่าติดธุระเพื่อเลี่ยงนัด','ร้องไห้เพราะดูหนังหรือซีรีส์','ส่งข้อความผิดคน','แกล้งทำเป็นคุยโทรศัพท์เพื่อเลี่ยงคน','กินขนมที่ตกพื้นไปแล้ว','ร้องเพลงในห้องน้ำจนข้างบ้านได้ยิน','ลืมวันเกิดคนสนิท','ทำโทรศัพท์ตกน้ำ','ใส่เสื้อกลับด้านออกจากบ้านทั้งวัน','แอบเปิดดูโทรศัพท์คนอื่น','หัวเราะในสถานการณ์ที่ไม่ควรหัวเราะ','ซื้อของออนไลน์ตอนตีสองแล้วเสียใจทีหลัง','คุยกับสัตว์เลี้ยงเหมือนคุยกับคน','แกล้งป่วยเพื่อหยุดงานหรือหยุดเรียน','ดูซีรีส์รวดเดียวจนเช้า','ซ้อมพูดคนเดียวหน้ากระจก','หลงทางทั้งที่เปิด GPS อยู่','แอบกินของคนอื่นในตู้เย็น','ทักผิดคนเพราะนึกว่าเป็นเพื่อน','เผลอหลับตอนคนอื่นกำลังเล่าเรื่องให้ฟัง','สะดุดล้มต่อหน้าคนเยอะๆ','ตั้งนาฬิกาปลุกเกินห้าเวลา']},
+love:{n:'ความรัก',q:['บอกรักใครก่อน','แอบส่องไอจีแฟนเก่า','ทักแฟนเก่าตอนเมา','โดนเท','เทคนอื่น','แอบชอบเพื่อนสนิทตัวเอง','แอบชอบแฟนเพื่อน','ไปเดตกับคนที่รู้จักจากแอป','ร้องไห้เพราะความรัก','เขียนจดหมายรักให้ใคร','บล็อกใครเพราะเลิกกัน','ไปเดตแล้วอยากกลับบ้านตั้งแต่สิบนาทีแรก','ลืมวันครบรอบ','จีบคนแล้วโดนอ่านไม่ตอบ','อ่านแชทกับแฟนเก่าย้อนหลัง','โดนบอกเลิกทางแชท','บอกเลิกใครทางแชท','หึงจนเกินเหตุ','เผลอกดไลก์รูปเก่ามากๆ ตอนแอบส่อง','คบกับใครนานเกินสามปี','แอบชอบครูหรือหัวหน้า','กลับไปคบแฟนเก่า']},
+party:{n:'สายปาร์ตี้',q:['กินเหล้า','เมาจนจำไม่ได้ว่ากลับบ้านยังไง','อ้วกในรถคนอื่น','เต้นบนโต๊ะ','ร้องคาราโอเกะจนเสียงแหบ','ตื่นมาแล้วไม่รู้ว่าอยู่ที่ไหน','โทรหาใครตอนเมาแล้วเสียใจตอนเช้า','โพสต์อะไรตอนเมาแล้วต้องรีบลบ','แอบชิ่งกลับจากปาร์ตี้โดยไม่บอกใคร','ไปปาร์ตี้ที่ไม่ได้รับเชิญ','นอนค้างบ้านเพื่อนเพราะกลับไม่ไหว','หลับในร้านเหล้า','ทำแก้วแตกในร้าน','ดื่มจนเช้า','ปาร์ตี้ติดกันสามคืน','เมาแล้วร้องไห้','สั่งเดลิเวอรี่ตอนเมาแล้วจำไม่ได้ว่าสั่ง','ทำของหายในผับ','ไปทำงานทั้งที่ยังแฮงก์','เมาแล้วสารภาพความลับ']},
+work:{n:'เรียน/ทำงาน',q:['ลอกการบ้านเพื่อน','หลับในห้องเรียนหรือในที่ประชุม','โดดเรียน','นินทาหัวหน้าแล้วส่งผิดกลุ่มแชท','สอบตก','ลาออกจากงานแบบกะทันหัน','ปิดกล้องประชุมออนไลน์เพราะยังนอนอยู่บนเตียง','ทำงานเสร็จคืนสุดท้ายก่อนส่ง','ไปทำงานหรือไปเรียนสายเกินหนึ่งชั่วโมง','ส่งอีเมลแล้วลืมแนบไฟล์','แอบดูซีรีส์ในเวลางาน','โกหกเรื่องเงินเดือนตัวเอง','โดนเรียกเข้าห้องปกครองหรือห้องหัวหน้า','ทำงานกลุ่มแบบไม่ได้ทำอะไรเลย','ตอบว่ารับทราบทั้งที่ยังไม่ได้อ่าน','ร้องไห้ในห้องน้ำที่ทำงาน','สมัครงานแล้วไม่ไปสัมภาษณ์','แอบหลับในห้องน้ำที่ทำงาน','ทำเป็นยุ่งตอนหัวหน้าเดินผ่าน','ลืมชื่อเพื่อนร่วมงานทั้งที่ทำงานด้วยกันมานาน']},
+trip:{n:'เที่ยว/กิน',q:['นั่งเครื่องบิน','ตกเครื่องบิน','เที่ยวต่างประเทศคนเดียว','กินแมลง','กินทุเรียน','ลองอาหารแปลกจนท้องเสีย','ขึ้นดอยไปดูทะเลหมอก','ดำน้ำดูปะการัง','กางเต็นท์นอนในป่า','ขับรถออกไปเที่ยวแบบไม่วางแผนอะไรเลย','ลืมพาสปอร์ต','กินบุฟเฟต์จนต้องคลายเข็มขัด','ต่อคิวร้านดังนานเกินหนึ่งชั่วโมง','นั่งรถไฟข้ามคืน','ไปดูคอนเสิร์ตต่างประเทศ','ทำกระเป๋าเดินทางหาย','กินเผ็ดจนน้ำตาไหล','ดูพระอาทิตย์ขึ้นริมทะเล','ทำอาหารให้คนอื่นกินแล้วพัง','หลงทางในต่างประเทศ']},
+spicy:{n:'เผ็ด 18+',q:['จูบในที่สาธารณะ','จูบกับคนที่เพิ่งรู้จักวันเดียว','ส่งรูปวาบหวิวให้ใคร','มีวันไนท์สแตนด์','มีเพื่อนที่มากกว่าเพื่อน','จูบคนที่อยู่ในวงนี้','แอบชอบคนที่อยู่ในวงนี้','ว่ายน้ำตอนไม่ใส่อะไรเลย','โดนจับได้ตอนกำลังกุ๊กกิ๊กกับแฟน','ใช้แอปหาคู่เพื่อหาคนคุยแค่คืนเดียว','จูบคนเพศเดียวกัน','คุยกับสองคนพร้อมกัน','ทักไปจีบคนที่มีแฟนแล้ว','ตื่นมาข้างคนที่จำชื่อไม่ได้','ส่งข้อความหวานๆ ผิดคน','แต่งตัวเซ็กซี่เพื่อให้ใครคนหนึ่งสังเกต','อยากเดตกับใครสักคนในวงนี้','โกหกที่บ้านเพื่อไปค้างกับแฟน','ดูหนังผู้ใหญ่กับคนอื่น','ฝันถึงเพื่อนในวงนี้แบบเกินเพื่อน']}
+};
+const REACT=['😂','😱','🍻','🙈','🔥','👀'];
+const TIMES=[0,10,15,20,30];
+
+// ---------------- helpers ----------------
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AB='abcdefghjkmnpqrstuvwxyz23456789';
+const rid=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>AB[b%AB.length]).join('');
+const ss={get(k){try{return sessionStorage.getItem('cmk.'+k)}catch{return null}},set(k,v){try{v==null?sessionStorage.removeItem('cmk.'+k):sessionStorage.setItem('cmk.'+k,v)}catch{}}};
+const ls={get(k){try{return localStorage.getItem('cmk.'+k)}catch{return null}},set(k,v){try{localStorage.setItem('cmk.'+k,v)}catch{}}};
+const cleanName=n=>String(n||'').replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,16);
+const cleanQ=q=>String(q||'').replace(/[\u0000-\u001f\u007f]/g,' ').replace(/^\s*ฉัน\s*ไม่\s*เคย\s*/,'').trim().slice(0,80);
+const heart=on=>`<svg class="h${on?' on':''}"><use href="#ht"/></svg>`;
+const hearts=(hp,max)=>max<=6?`<span class="hs" aria-label="หัวใจ ${hp} จาก ${max}">${Array.from({length:max},(_,i)=>heart(i<hp)).join('')}</span>`:`<span class="hs" aria-label="หัวใจ ${hp} จาก ${max}">${heart(hp>0)} ${hp}/${max}</span>`;
+
+// ---------------- local state ----------------
+let ME={id:ss.get('id')||rid(8),name:ls.get('name')||''};
+ss.set('id',ME.id);
+let net=null,code='',peers=[],S=null,host=null,hostDeadline=0,used=new Set(),pool=[],lastPub='',lastHostSeen=0,joinedAt=0,conn=true;
+let mine={id:ME.id,n:ME.name,a:null,rx:null,cq:[]};
+let draft='',shieldOn=false,lastRx=0,seenRx={},lastKey='',lastPhase='',muted=ls.get('mute')==='1',homeErr='',busy=false,joinCode='';
+
+// ---------------- transport ----------------
+// ทั้งสองแบบให้ API เดียวกัน: send(presence ทั้งก้อน), onPeers(fn), leave()
+async function connect(c,mode){
+  const cl=window.claude;
+  if(cl&&typeof cl.use==='function'){
+    const r=await cl.use('room');
+    if(!r) throw new Error('ห้องออนไลน์ใช้ไม่ได้ในมุมมองนี้ ต้องล็อกอิน claude.ai และได้รับแชร์หน้านี้');
+    const nr=await r.join('cmk-'+c.toLowerCase());
+    nr.onConnection(ok=>setConn(ok));
+    return{send:p=>nr.presence(JSON.parse(JSON.stringify(p))).catch(()=>{}),
+      onPeers:fn=>nr.onPeers(ch=>fn(ch.peers.map(x=>({isMe:x.sameTab,presence:x.presence||{}})))),
+      leave:()=>nr.leave().catch(()=>{})};
+  }
+  if(/^https?:$/.test(location.protocol)&&!/\.github\.io$/.test(location.hostname)){
+    try{return await wsConnect(c)}catch{}
+  }
+  return p2pConnect(c,mode);
+}
+// แบบมีเซิร์ฟเวอร์ (npm start)
+function wsConnect(c){
+  return new Promise((res,rej)=>{
+    let fn=null,ws,closed=false,live=false,first=true;
+    setTimeout(()=>{if(first){first=false;closed=true;try{ws.close()}catch{}rej(new Error('timeout'))}},2500);
+    const api={send:()=>{if(live)ws.send(JSON.stringify({t:'p',p:mine}))},onPeers:f=>{fn=f},leave:()=>{closed=true;ws&&ws.close()}};
+    const open=()=>{
+      ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws');
+      ws.onopen=()=>{live=true;ws.send(JSON.stringify({t:'join',room:c}));ws.send(JSON.stringify({t:'p',p:mine}));setConn(true);if(first){first=false;res(api)}};
+      ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}if(m&&m.t==='peers'&&fn&&Array.isArray(m.peers))fn(m.peers)};
+      ws.onclose=()=>{live=false;if(first){first=false;rej(new Error('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้'));return}if(!closed){setConn(false);setTimeout(open,1500)}};
+    };
+    open();
+  });
+}
+// แบบไม่มีเซิร์ฟเวอร์ (GitHub Pages / ไฟล์ static): เบราว์เซอร์ของเจ้าห้องเป็นตัวกลาง ต่อกันตรงผ่าน WebRTC (PeerJS)
+function loadPeerJS(){
+  return window.Peer?Promise.resolve():new Promise((res,rej)=>{
+    const sc=document.createElement('script');
+    sc.src='https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js';
+    sc.onload=()=>res();sc.onerror=()=>rej(new Error('โหลดระบบเชื่อมต่อไม่ได้ ลองเช็กอินเทอร์เน็ต'));
+    document.head.append(sc);
+  });
+}
+async function p2pConnect(c,mode){
+  await loadPeerJS();
+  const HID='chanmaikoey-'+c.toLowerCase(),OPT=window.CMK_PEER||{};
+  let fn=()=>{},closed=false,peer=null,conn=null,relay=false,bt=0,heard=Date.now();
+  const conns=new Map(),seen=new Map();
+  // heartbeat: WebRTC บอกช้ามากว่าอีกฝั่งปิดไปแล้ว จึงส่งสัญญาณทุก 2 วิ และถือว่าหลุดถ้าเงียบเกิน 6 วิ
+  const hb=setInterval(()=>{
+    if(closed){clearInterval(hb);return}
+    const now=Date.now();
+    if(relay){for(const cn of [...conns.keys()])if(now-(seen.get(cn)||0)>5000){conns.delete(cn);try{cn.close()}catch{}}bcast()}
+    else if(conn){try{conn.send({t:'p',p:mine})}catch{}if(now-heard>5000)lost()}
+  },1500);
+  const bcast=()=>{if(bt)return;bt=setTimeout(()=>{bt=0;if(closed||!relay)return;
+    const all=[['me',mine],...conns.entries()];
+    for(const [cn] of conns)if(cn.open)try{cn.send({t:'peers',peers:all.map(([k,p])=>({isMe:k===cn,presence:p}))})}catch{}
+    fn(all.map(([k,p])=>({isMe:k==='me',presence:p})));
+  },30)};
+  const becomeRelay=()=>new Promise((res,rej)=>{
+    const pr=new Peer(HID,OPT);let done=false;
+    pr.on('open',()=>{done=true;peer=pr;relay=true;setConn(true);bcast();res()});
+    pr.on('error',e=>{if(!done){done=true;pr.destroy();rej(e)}});
+    pr.on('disconnected',()=>{if(!closed&&peer===pr)setTimeout(()=>{try{pr.reconnect()}catch{}},1500)});
+    pr.on('connection',cn=>{
+      const drop=()=>{if(conns.delete(cn))bcast()};
+      cn.on('open',()=>{conns.set(cn,{});seen.set(cn,Date.now());bcast()});
+      cn.on('data',m=>{seen.set(cn,Date.now());if(m&&m.t==='p'&&m.p&&typeof m.p==='object'&&!Array.isArray(m.p)&&JSON.stringify(m.p).length<8000){conns.set(cn,m.p);bcast()}});
+      cn.on('close',drop);cn.on('error',drop);
+    });
+  });
+  const joinRelay=()=>new Promise((res,rej)=>{
+    const pr=new Peer(OPT);let done=false;
+    const fail=e=>{if(!done){done=true;clearTimeout(to);try{pr.destroy()}catch{}rej(e)}};
+    const to=setTimeout(()=>fail({type:'timeout'}),12000);
+    pr.on('error',e=>{if(!done)fail(e);else if(e.type==='peer-unavailable'&&peer===pr)lost()});
+    pr.on('open',()=>{
+      const cn=pr.connect(HID,{reliable:true});
+      cn.on('open',()=>{clearTimeout(to);done=true;peer=pr;conn=cn;relay=false;heard=Date.now();setConn(true);cn.send({t:'p',p:mine});res()});
+      cn.on('data',m=>{heard=Date.now();if(m&&m.t==='peers'&&Array.isArray(m.peers))fn(m.peers)});
+      cn.on('close',()=>{if(conn===cn)lost()});
+    });
+  });
+  // ตัวกลาง (เจ้าห้องเดิม) หลุด: ทุกคนพยายามต่อใหม่ ใครจองชื่อห้องได้ก่อนจะเป็นตัวกลางแทน
+  const lost=()=>{
+    if(closed)return;conn=null;setConn(false);try{peer&&peer.destroy()}catch{}peer=null;
+    fn([{isMe:true,presence:mine}]);
+    setTimeout(recover,400+Math.random()*1600);
+  };
+  const recover=()=>{
+    if(closed)return;
+    joinRelay().catch(e=>e&&e.type==='peer-unavailable'?becomeRelay():Promise.reject(e)).catch(()=>{if(!closed)setTimeout(recover,1500+Math.random()*1500)});
+  };
+  try{
+    if(mode==='create')await becomeRelay();
+    else try{await joinRelay()}catch(e){if(e&&e.type==='peer-unavailable'&&mode==='rejoin')await becomeRelay();else throw e}
+  }catch(e){
+    const t=e&&e.type;
+    const err=new Error(t==='peer-unavailable'?'ไม่พบห้องนี้ ลองเช็กรหัสอีกที':t==='unavailable-id'?'รหัสห้องซ้ำ':'เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง');
+    err.taken=t==='unavailable-id';throw err;
+  }
+  return{send:()=>{if(relay)bcast();else if(conn&&conn.open)try{conn.send({t:'p',p:mine})}catch{}},
+    onPeers:f=>{fn=f;if(relay)bcast()},
+    leave:()=>{closed=true;clearInterval(hb);try{peer&&peer.destroy()}catch{}}};
+}
+function setConn(ok){conn=ok;$('#conn').innerHTML=ok||!net?'':'<div class="banner">การเชื่อมต่อหลุด กำลังต่อใหม่…</div>'}
+function setP(patch){Object.assign(mine,patch);net&&net.send(mine)}
+
+// ---------------- room join / leave ----------------
+async function enterRoom(c,create,restoreHost,rejoin,tries=0){
+  const nm=cleanName($('#nm')?$('#nm').value:ME.name);
+  if(!nm){homeErr='ใส่ชื่อเล่นก่อนนะ';return render(true)}
+  c=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+  if(c.length<3){homeErr='รหัสห้องไม่ถูกต้อง';return render(true)}
+  ME.name=nm;ls.set('name',nm);
+  homeErr='กำลังเข้าห้อง…';busy=true;render(true);
+  try{net=await connect(c,create?'create':rejoin?'rejoin':'join')}catch(e){
+    net=null;busy=false;
+    if(create&&e.taken&&tries<4)return enterRoom(rid(4).toUpperCase(),true,null,false,tries+1);
+    homeErr=e.message||'เชื่อมต่อไม่ได้';if(rejoin)ss.set('code',null);return render(true)}
+  busy=false;homeErr='';code=c;joinedAt=Date.now();lastHostSeen=0;S=null;lastPub='';
+  mine={id:ME.id,n:ME.name,a:null,rx:null,cq:mine.cq||[]};
+  host=create?newState():(restoreHost||null);
+  if(host){used=new Set();pool=[];S=host;if(host.ph==='q')hostDeadline=Date.now()+(host.set.t||0)*1000}
+  ss.set('code',c);
+  net.onPeers(onPeers);
+  setP({});
+  if(host)publish();
+  render(true);
+}
+function leaveRoom(){
+  if(net)net.leave();
+  net=null;S=null;host=null;code='';peers=[];ss.set('code',null);ss.set('host',null);setConn(true);render(true);
+}
+
+// ---------------- peers / host election ----------------
+function onPeers(list){
+  peers=list.filter(p=>p&&p.presence&&typeof p.presence.id==='string');
+  for(const p of peers){
+    const id=p.presence.id,rx=p.presence.rx;
+    if(rx&&typeof rx==='object'&&REACT.includes(rx.e)&&typeof rx.t==='number'){
+      if(id in seenRx&&seenRx[id]!==rx.t)floatRx(rx.e,cleanName(p.presence.n));
+      seenRx[id]=rx.t;
+    }else if(!(id in seenRx))seenRx[id]=0;
+  }
+  const hs=peers.filter(p=>!p.isMe&&p.presence.st&&typeof p.presence.st==='object').sort((a,b)=>a.presence.id<b.presence.id?-1:1);
+  if(hs.length){
+    const h=hs[0];
+    if(!(host&&ME.id<h.presence.id)){
+      if(host){host=null;ss.set('host',null);setP({st:null})}
+      const st=okState(h.presence.st);
+      if(st){S=st;lastHostSeen=Date.now()}
+    }
+  }
+  if(host)hostTick();else render();
+}
+function okState(st){
+  if(!st||!['lobby','q','rv','over'].includes(st.ph)||typeof st.pl!=='object'||!Array.isArray(st.ord))return null;
+  st.ord=st.ord.filter(id=>typeof id==='string'&&st.pl[id]&&typeof st.pl[id]==='object');
+  st.set=st.set&&typeof st.set==='object'?st.set:{hp:3,cats:[],t:0,sh:1};
+  st.done=Array.isArray(st.done)?st.done:[];st.on=Array.isArray(st.on)?st.on:[];
+  return st;
+}
+setInterval(()=>{
+  if(!net)return;
+  if(host){hostTick();return}
+  // เจ้าห้องหายไป: คนที่ id น้อยสุดในห้องรับช่วงต่อ
+  const now=Date.now();
+  if(now-joinedAt<4000||now-lastHostSeen<5000)return;
+  let ids=peers.map(p=>p.presence.id);if(!ids.includes(ME.id))ids.push(ME.id);
+  if(S){const f=ids.filter(id=>S.pl[id]);if(f.length)ids=f}
+  ids.sort();
+  if(ids[0]===ME.id||!ids.length){
+    host=S?JSON.parse(JSON.stringify(S)):newState();
+    if(host.ph==='q')hostDeadline=Date.now()+(host.set.t||0)*1000;
+    pool=[];publish();
+  }
+},500);
+
+// ---------------- host logic ----------------
+function newState(){return{ph:'lobby',set:{hp:3,cats:['gen','love','party'],t:0,sh:1},k:0,r:0,q:'',src:'',pl:{},ord:[],done:[],on:[],left:0,last:null,end:0,win:[]}}
+function presMap(){const m={};for(const p of peers)m[p.presence.id]=p.presence;m[ME.id]=mine;return m}
+function hostTick(){
+  const h=host,now=Date.now(),pres=presMap(),ids=Object.keys(pres);
+  for(const id of ids){
+    const n=cleanName(pres[id].n);if(!n)continue;
+    let pl=h.pl[id];
+    if(!pl){if(h.ord.length>=16)continue;h.pl[id]={n,hp:h.set.hp,sh:h.set.sh?1:0,y:0,out:h.ph==='lobby'?0:-1};h.ord.push(id)}
+    else pl.n=n;
+  }
+  if(h.ph==='lobby')for(const id of [...h.ord])if(!pres[id]){delete h.pl[id];h.ord=h.ord.filter(x=>x!==id)}
+  h.on=ids.filter(id=>h.pl[id]);
+  if(h.ph==='q'){
+    const alive=h.ord.filter(id=>h.pl[id].out===0&&pres[id]);
+    h.done=alive.filter(id=>{const a=pres[id].a;return a&&a.k===h.k&&(a.v===0||a.v===1)});
+    if(h.set.t)h.left=Math.max(0,Math.ceil((hostDeadline-now)/1000));
+    if((alive.length&&h.done.length===alive.length)||(h.set.t&&now>=hostDeadline))reveal(pres);
+  }
+  publish();
+}
+function publish(){
+  const s=JSON.stringify(host);
+  S=host;
+  if(s!==lastPub){lastPub=s;ss.set('host',s);setP({st:JSON.parse(s)})}
+  render();
+}
+function buildPool(){
+  const p=[];
+  for(const c of host.set.cats)if(CATS[c])for(const q of CATS[c].q)p.push({q,src:CATS[c].n});
+  for(const pr of Object.values(presMap()))if(Array.isArray(pr.cq))for(const q of pr.cq.slice(0,8)){const t=cleanQ(q);if(t)p.push({q:t,src:'คำถามลับจากเพื่อน'})}
+  if(!p.length)for(const q of CATS.gen.q)p.push({q,src:CATS.gen.n});
+  pool=p;used=new Set();
+}
+function newQuestion(skip){
+  const h=host;
+  if(!pool.length)buildPool();
+  let free=pool.map((_,i)=>i).filter(i=>!used.has(pool[i].q));
+  if(!free.length){used=new Set();free=pool.map((_,i)=>i)}
+  // คำถามจากเพื่อนมีโอกาสออกก่อน
+  const friend=free.filter(i=>pool[i].src==='คำถามลับจากเพื่อน');
+  const from=friend.length&&Math.random()<.45?friend:free;
+  const pick=pool[from[Math.floor(Math.random()*from.length)]];
+  used.add(pick.q);
+  if(!skip)h.r++;
+  h.k++;h.q=pick.q;h.src=pick.src;h.ph='q';h.done=[];h.last=null;
+  hostDeadline=Date.now()+(h.set.t||0)*1000;h.left=h.set.t||0;
+}
+function reveal(pres){
+  const h=host,alive=h.ord.filter(id=>h.pl[id].out===0);
+  const yes=[],sh=[],died=[],no=[],skip=[];
+  for(const id of alive){
+    const a=pres[id]&&pres[id].a,pl=h.pl[id];
+    if(a&&a.k===h.k&&a.v===1){
+      yes.push(id);pl.y++;
+      if(h.set.sh&&a.s&&pl.sh>0){pl.sh--;sh.push(id)}
+      else{pl.hp--;if(pl.hp<=0){pl.hp=0;pl.out=h.r;died.push(id)}}
+    }else if(a&&a.k===h.k&&a.v===0)no.push(id);else skip.push(id);
+  }
+  const left=alive.filter(id=>h.pl[id].out===0);
+  h.last={yes,sh,died,no,skip,n:alive.length};
+  h.ph='rv';h.end=left.length<=1?1:0;
+  h.win=h.end?(left.length?left:died):[];
+}
+const H={
+  start(){
+    const h=host,pres=presMap();
+    for(const id of [...h.ord])if(!pres[id]){delete h.pl[id];h.ord=h.ord.filter(x=>x!==id)}
+    if(h.ord.length<2)return;
+    for(const id of h.ord)Object.assign(h.pl[id],{hp:h.set.hp,sh:h.set.sh?1:0,y:0,out:0});
+    h.r=0;buildPool();newQuestion();
+  },
+  reveal(){reveal(presMap())},
+  skip(){newQuestion(true)},
+  next(){if(host.end)host.ph='over';else newQuestion()},
+  again(){const h=host,pres=presMap();for(const id of [...h.ord])if(!pres[id]){delete h.pl[id];h.ord=h.ord.filter(x=>x!==id)}for(const id of h.ord)Object.assign(h.pl[id],{hp:h.set.hp,sh:h.set.sh?1:0,y:0,out:0});Object.assign(h,{ph:'lobby',r:0,q:'',last:null,end:0,win:[],done:[]})},
+  hp(d){const v=Math.min(10,Math.max(1,host.set.hp+d));host.set.hp=v;for(const id of host.ord)host.pl[id].hp=v},
+  t(v){host.set.t=v},
+  cat(c){const s=host.set.cats;host.set.cats=s.includes(c)?s.filter(x=>x!==c):[...s,c]},
+  sh(){host.set.sh=host.set.sh?0:1;for(const id of host.ord)host.pl[id].sh=host.set.sh}
+};
+
+// ---------------- player actions ----------------
+function myPl(){return S&&S.pl[ME.id]}
+function answer(v){
+  const p=myPl();if(!S||S.ph!=='q'||!p||p.out!==0)return;
+  setP({a:{k:S.k,v,s:v===1&&shieldOn&&p.sh>0?1:0}});beep(v?330:520,.06);render(true);
+}
+function react(e){const n=Date.now();if(n-lastRx<700)return;lastRx=n;setP({rx:{e,t:n}})}
+function addQ(){const t=cleanQ(draft);if(!t)return;if((mine.cq||[]).length>=8)return;setP({cq:[...(mine.cq||[]),t]});draft='';render(true)}
+
+// ---------------- fx ----------------
+let actx=null;
+function beep(f,d){if(muted)return;try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.15,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d+.15);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+d+.2)}catch{}}
+function floatRx(e,n){const d=document.createElement('div');d.className='fl';d.style.left=(8+Math.random()*80)+'%';const b=document.createElement('b');b.textContent=e;const i=document.createElement('i');i.textContent=n||'';d.append(b,i);$('#fx').append(d);setTimeout(()=>d.remove(),2700)}
+
+// ---------------- views ----------------
+const nameOf=id=>S&&S.pl[id]?esc(S.pl[id].n):'?';
+function headerHTML(){
+  let s=`<button class="logo" data-act="home" aria-label="ฉันไม่เคย"><svg><use href="#ht"/></svg>ฉันไม่เคย</button>`;
+  if(net)s+=`<button class="chip sm" data-act="copy" aria-label="คัดลอกรหัสห้อง">ห้อง ${esc(code)}</button><button class="chip sm" data-act="mute">${muted?'เสียง: ปิด':'เสียง: เปิด'}</button><button class="chip sm" data-act="leave">ออก</button>`;
+  return s;
+}
+function homeHTML(){
+  const deck=[['ฉันไม่เคย','ทักแฟนเก่าตอนเมา'],['ฉันไม่เคย','กินทุเรียน'],['ฉันไม่เคย','โดดเรียน']];
+  return`<section class="hero"><div>
+<h1>ฉันไม่เคย</h1>
+<p class="lead">เกมปาร์ตี้สารภาพความจริง ระบบสุ่มคำถาม ทุกคนกดคำตอบแบบลับ ใครเคยเสียหัวใจ 1 ดวง หัวใจหมดก่อนแพ้</p>
+<div class="card">
+<label for="nm">ชื่อเล่นของคุณ</label>
+<input id="nm" maxlength="16" autocomplete="nickname" placeholder="เช่น ต้นข้าว" value="${esc(ME.name)}" style="margin-top:6px">
+<button class="btn acc wide" data-act="create" style="margin-top:14px" ${busy?'disabled':''}>สร้างห้องใหม่</button>
+<div class="or">หรือเข้าห้องเพื่อน</div>
+<div class="row"><input id="cd" maxlength="6" placeholder="รหัสห้อง" autocapitalize="characters" autocomplete="off" aria-label="รหัสห้อง" value="${esc(joinCode)}"><button class="btn" data-act="join" ${busy?'disabled':''}>เข้าห้อง</button></div>
+<p class="err" role="status">${esc(homeErr)}</p>
+</div></div>
+<div class="deck" aria-hidden="true">${deck.map(([a,b])=>`<div class="c"><small>${a}</small><b>${b}</b><span class="hs">${heart(1)}${heart(1)}${heart(1)}</span></div>`).join('')}</div>
+</section>
+<section class="how">
+<div><b>1. เข้าห้อง</b><p>คนหนึ่งสร้างห้อง แล้วส่งรหัส 4 ตัวให้เพื่อนเข้ามาจากมือถือของแต่ละคน</p></div>
+<div><b>2. ตั้งค่า</b><p>เจ้าห้องเลือกจำนวนหัวใจ หมวดคำถาม เวลาตอบ และเปิดหรือปิดโล่</p></div>
+<div><b>3. ตอบแบบลับ</b><p>กด "เคย" หรือ "ไม่เคย" เปลี่ยนใจได้จนกว่าทุกคนจะตอบครบ แล้วเปิดเฉลยพร้อมกัน</p></div>
+<div><b>4. รอดคนสุดท้าย</b><p>คนที่เคยเสียหัวใจ 1 ดวง ใครหัวใจหมดตกรอบ คนสุดท้ายที่เหลือคือผู้ชนะ</p></div>
+<div><b>โล่ 1 ครั้ง</b><p>ทุกคนมีโล่หนึ่งอัน ตอบ "เคย" แล้วเปิดโล่ จะไม่เสียหัวใจข้อนั้น แต่ทุกคนจะเห็นว่าคุณใช้</p></div>
+<div><b>คำถามลับจากเพื่อน</b><p>ในล็อบบี้ใครก็เสนอคำถามได้ ระบบจะสุ่มปนเข้าไปโดยไม่บอกว่าใครเขียน</p></div>
+</section>`;
+}
+function boardHTML(mode){
+  const st=S,l=st.last||{};
+  return`<ul class="board">${st.ord.map(id=>{
+    const p=st.pl[id];const on=st.on.includes(id);
+    let stt='',tag='';
+    if(p.out>0)stt='ตกรอบข้อที่ '+p.out;
+    else if(p.out<0)stt='รอเล่นเกมหน้า';
+    else if(mode==='q')stt=st.done.includes(id)?'<span class="ok">ตอบแล้ว</span>':'กำลังคิด…';
+    else if(mode==='lobby')stt=on?'พร้อม':'';
+    if(mode==='rv'){
+      if(Array.isArray(l.died)&&l.died.includes(id))tag='<span class="tag bad">ตกรอบ!</span>';
+      else if(Array.isArray(l.sh)&&l.sh.includes(id))tag='<span class="tag sh">ใช้โล่</span>';
+      else if(Array.isArray(l.yes)&&l.yes.includes(id))tag='<span class="tag bad">−1</span>';
+    }
+    const isHost=id===hostId();
+    return`<li class="pl${id===ME.id?' me':''}${p.out>0?' out':''}${on?'':' off'}">${tag}<span class="nm">${esc(p.n)}${id===ME.id?' (คุณ)':''}${isHost?' · เจ้าห้อง':''}</span>${mode==='lobby'?'':hearts(p.hp|0,st.set.hp|0)}${st.set.sh&&mode!=='lobby'&&p.out===0?`<span class="st">${p.sh>0?'มีโล่ 1 อัน':'ใช้โล่ไปแล้ว'}</span>`:''}<span class="st">${stt}</span></li>`;
+  }).join('')}</ul>`;
+}
+function hostId(){if(host)return ME.id;const h=peers.filter(p=>p.presence.st).map(p=>p.presence.id).sort()[0];return h||''}
+function rxHTML(){return`<div class="rx" aria-label="ส่งอีโมจิให้ทุกคน">${REACT.map(e=>`<button data-act="rx" data-v="${e}" aria-label="ส่ง ${e}">${e}</button>`).join('')}</div>`}
+function lobbyHTML(){
+  const st=S,isH=!!host,set=st.set,n=st.ord.filter(id=>st.on.includes(id)).length;
+  const dis=isH?'':'disabled';
+  const setHTML=`<div class="set">
+<div><h3>หัวใจเริ่มต้น</h3><div class="step"><button class="btn line" data-act="h" data-v="hp" data-d="-1" ${dis} aria-label="ลดหัวใจ">−</button><b>${set.hp}</b><button class="btn line" data-act="h" data-v="hp" data-d="1" ${dis} aria-label="เพิ่มหัวใจ">+</button>${hearts(Math.min(set.hp,6),Math.min(set.hp,6))}</div></div>
+<div><h3>เวลาตอบต่อข้อ</h3><div class="row">${TIMES.map(t=>`<button class="tog" aria-pressed="${set.t===t}" data-act="h" data-v="t" data-d="${t}" ${dis}>${t?t+' วิ':'ไม่จับเวลา'}</button>`).join('')}</div></div>
+<div><h3>หมวดคำถาม</h3><div class="row">${Object.entries(CATS).map(([k,c])=>`<button class="tog" aria-pressed="${set.cats.includes(k)}" data-act="h" data-v="cat" data-d="${k}" ${dis}>${c.n}</button>`).join('')}</div></div>
+<div><h3>โล่กันดาเมจ</h3><div class="row"><button class="tog" aria-pressed="${!!set.sh}" data-act="h" data-v="sh" ${dis}>${set.sh?'เปิด: คนละ 1 ครั้ง':'ปิด'}</button></div></div>
+</div>`;
+  return`<div class="card center"><p class="mute">รหัสห้อง ส่งให้เพื่อนเข้ามาเล่น</p><div class="code">${esc(code)}</div>
+<p class="mute" style="margin-top:6px">ผู้เล่น ${n} คน${n<2?' · ต้องมีอย่างน้อย 2 คน':''}</p></div>
+<div class="grid2">
+<div class="card"><h2 style="font-size:24px;margin-bottom:14px">ผู้เล่น</h2>${boardHTML('lobby')}
+<div style="margin-top:22px"><h3 style="font-size:17px;font-weight:600">เสนอคำถามลับ</h3><p class="mute">เติมต่อจาก "ฉันไม่เคย…" ระบบจะสุ่มปนกับคำถามปกติ ไม่บอกว่าใครเขียน</p>
+<div class="row" style="margin-top:8px"><input id="qd" maxlength="80" placeholder="เช่น แอบกินขนมของเพื่อนในวงนี้" value="${esc(draft)}" aria-label="คำถามลับ"><button class="btn sm" data-act="addq">เพิ่ม</button></div>
+<ul class="qs">${(mine.cq||[]).map((q,i)=>`<li><span>ฉันไม่เคย${esc(q)}</span><button data-act="delq" data-v="${i}" aria-label="ลบคำถามนี้">ลบ</button></li>`).join('')}</ul></div>
+</div>
+<div class="card"><h2 style="font-size:24px;margin-bottom:14px">ตั้งค่าเกม</h2>${isH?'':'<p class="mute" style="margin:-6px 0 14px">เฉพาะเจ้าห้องที่ปรับได้</p>'}${setHTML}
+${isH?`<button class="btn acc wide" data-act="h" data-v="start" style="margin-top:22px" ${n<2||!set.cats.length?'disabled':''}>เริ่มเกม</button>`:'<p class="center" style="margin-top:22px;font-weight:600">รอเจ้าห้องกดเริ่มเกม…</p>'}
+</div></div>`;
+}
+function qHTML(){
+  const st=S,p=myPl(),alive=p&&p.out===0,a=mine.a&&mine.a.k===st.k?mine.a:null;
+  const aliveN=st.ord.filter(id=>st.pl[id].out===0&&st.on.includes(id)).length;
+  let ans='';
+  if(alive){
+    ans=`<div class="ans${a?' dim':''}"><button class="yes pop" data-act="ans" data-v="1" aria-pressed="${a?a.v===1:false}">เคย<small>เสียหัวใจ 1 ดวง</small></button><button class="no pop" data-act="ans" data-v="0" aria-pressed="${a?a.v===0:false}">ไม่เคย<small>รอดข้อนี้</small></button></div>`;
+    if(st.set.sh&&p.sh>0)ans+=`<div class="shield"><button class="tog" data-act="shield" aria-pressed="${shieldOn}"><svg style="width:18px;height:18px;fill:currentColor;vertical-align:-3px"><use href="#sd"/></svg> ${shieldOn?'ใช้โล่ข้อนี้ (ถ้าตอบเคย)':'ใช้โล่? เหลือ 1 ครั้ง'}</button></div>`;
+    ans+=`<p class="note mute">${a?'ส่งคำตอบแล้ว เปลี่ยนใจได้จนกว่าจะเปิดเฉลย':'คำตอบเป็นความลับจนกว่าจะเปิดเฉลยพร้อมกัน'}</p>`;
+  }else ans=`<p class="note" style="font-weight:600;margin-top:20px">${p&&p.out<0?'คุณเข้ามาระหว่างเกม รอเล่นเกมหน้านะ':'คุณตกรอบแล้ว นั่งดูเพื่อนสารภาพต่อได้เลย'}</p>`;
+  const ctl=host?`<div class="ctl"><button class="btn line sm" data-act="h" data-v="reveal">เปิดเฉลยเลย</button><button class="btn line sm" data-act="h" data-v="skip">ข้ามข้อนี้</button></div>`:'';
+  return`<div class="wrap"><div class="top"><span class="chip grow">ข้อที่ ${st.r|0}</span>${st.set.t?`<span class="chip timer${st.left<=3?' low':''}">${st.left|0} วิ</span>`:''}<span class="chip">ตอบแล้ว ${st.done.length}/${aliveN}</span></div>
+<div class="card qcard"><p class="pre">ฉันไม่เคย…</p><h2 class="q pop">${esc(st.q)}</h2><p class="src">${esc(st.src)}</p>${ans}${ctl}</div>
+${rxHTML()}
+<div class="sec"><h3>ผู้เล่น</h3>${boardHTML('q')}</div></div>`;
+}
+function rvHTML(){
+  const st=S,l=st.last||{yes:[],sh:[],died:[],no:[],skip:[],n:0};
+  const yes=l.yes||[],no=l.no||[],skip=l.skip||[];
+  let head;
+  if(!yes.length)head='ไม่มีใครเคยเลย!';
+  else if(yes.length===l.n&&l.n>1)head='ทั้งวงเคยหมด!';
+  else if(yes.length===1&&l.n>2)head=`${nameOf(yes[0])} เคยอยู่คนเดียว!`;
+  else head=`${yes.length} คนเคย!`;
+  const li=(id,extra)=>`<li><span>${nameOf(id)}${id===ME.id?' (คุณ)':''}</span>${extra}</li>`;
+  const yesL=yes.map(id=>li(id,(l.died||[]).includes(id)?'<em class="minus">ตกรอบ!</em>':(l.sh||[]).includes(id)?'<em class="ok">โล่กันไว้</em>':'<em class="minus">−1 หัวใจ</em>')).join('');
+  const ctl=host?`<div class="ctl"><button class="btn acc wide" data-act="h" data-v="next">${st.end?'ดูผลสรุป':'ข้อต่อไป'}</button></div>`:`<p class="note mute">รอเจ้าห้องไปข้อต่อไป…</p>`;
+  return`<div class="wrap"><div class="top"><span class="chip grow">เฉลยข้อที่ ${st.r|0}</span></div>
+<div class="card"><p class="center mute">ฉันไม่เคย ${esc(st.q)}</p><h2 class="big pop">${head}</h2>
+<div class="cols"><div class="col y"><h3>เคย (${yes.length})</h3><ul>${yesL||'<li><span class="mute">ไม่มี</span></li>'}</ul></div>
+<div class="col"><h3>ไม่เคย (${no.length})</h3><ul>${no.map(id=>li(id,'<em class="ok">รอด</em>')).join('')||'<li><span class="mute">ไม่มี</span></li>'}</ul></div>
+${skip.length?`<div class="col"><h3>ไม่ได้ตอบ (${skip.length})</h3><ul>${skip.map(id=>li(id,'<em class="mute">หมดเวลา</em>')).join('')}</ul></div>`:''}</div>
+${ctl}</div>
+${rxHTML()}
+<div class="sec"><h3>หัวใจที่เหลือ</h3>${boardHTML('rv')}</div></div>`;
+}
+function overHTML(){
+  const st=S,ids=st.ord.filter(id=>st.pl[id].out>=0);
+  const win=(st.win||[]).filter(id=>st.pl[id]);
+  const rank=[...ids].sort((a,b)=>{const A=st.pl[a],B=st.pl[b];const ra=win.includes(a)?1e9:A.out,rb=win.includes(b)?1e9:B.out;return rb-ra||B.hp-A.hp||A.y-B.y});
+  const head=win.length===1?`${nameOf(win[0])} ชนะ!`:win.length>1?`เสมอ! ${win.map(nameOf).join(', ')}`:'จบเกม';
+  const aw=[];
+  if(ids.length){
+    const most=[...ids].sort((a,b)=>st.pl[b].y-st.pl[a].y)[0],least=[...ids].sort((a,b)=>st.pl[a].y-st.pl[b].y)[0];
+    if(st.pl[most].y>0)aw.push(['สายโชกโชน',`${nameOf(most)} ตอบเคย ${st.pl[most].y} ข้อ`]);
+    if(least!==most)aw.push(['ใสซื่อที่สุด',`${nameOf(least)} เคยแค่ ${st.pl[least].y} ข้อ`]);
+    const first=ids.filter(id=>st.pl[id].out>0&&!win.includes(id)).sort((a,b)=>st.pl[a].out-st.pl[b].out)[0];
+    if(first)aw.push(['ร่วงไวสุด',`${nameOf(first)} ตกรอบตั้งแต่ข้อที่ ${st.pl[first].out}`]);
+  }
+  aw.push(['เล่นไปทั้งหมด',`${st.r|0} ข้อ`]);
+  return`<div class="wrap"><div class="card win"><svg class="pop"><use href="#cr"/></svg><h2 class="big pop">${head}</h2>
+<div class="awards">${aw.map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('')}</div>
+<ol class="rank">${rank.map(id=>{const p=st.pl[id];return`<li><span>${esc(p.n)}${id===ME.id?' (คุณ)':''}</span>${win.includes(id)?'ผู้ชนะ':p.out>0?'ตกข้อที่ '+p.out:''} · เคย ${p.y|0}</li>`}).join('')}</ol>
+${host?'<button class="btn acc wide" data-act="h" data-v="again" style="margin-top:22px">เล่นอีกรอบ</button>':'<p class="note mute">รอเจ้าห้องเริ่มรอบใหม่…</p>'}</div></div>`;
+}
+
+// ---------------- render ----------------
+function render(force){
+  const view=!net?'home':!S?'wait':S.ph;
+  const key=JSON.stringify([view,S,mine.a,mine.cq,shieldOn,muted,code,homeErr,busy,view==='home'?0:peers.length]);
+  if(!force&&key===lastKey)return;
+  lastKey=key;
+  const act=document.activeElement,fid=act&&act.id,sel=fid&&act.selectionStart!=null?[act.selectionStart,act.selectionEnd]:null;
+  if(fid==='nm')ME.name=act.value;if(fid==='cd')joinCode=act.value;
+  $('#hd').innerHTML=headerHTML();
+  const ph=view+(S?S.k:'');
+  const app=$('#app');
+  app.className=ph!==lastPhase?'fresh':'';
+  if(ph!==lastPhase&&view==='rv'&&S.last&&(S.last.yes||[]).includes(ME.id))beep(160,.35);
+  lastPhase=ph;
+  app.innerHTML=view==='home'?homeHTML():view==='wait'?`<div class="wrap"><div class="card center"><h2 style="font-size:28px">ห้อง ${esc(code)}</h2><p class="mute" style="margin-top:8px">กำลังหาเจ้าห้อง… ถ้าห้องนี้ยังไม่มีใคร คุณจะได้เป็นเจ้าห้องเองในไม่กี่วินาที</p></div></div>`:view==='lobby'?lobbyHTML():view==='q'?qHTML():view==='rv'?rvHTML():overHTML();
+  if(fid){const el=document.getElementById(fid);if(el){el.focus();if(sel&&el.setSelectionRange)try{el.setSelectionRange(sel[0],sel[1])}catch{}}}
+}
+
+// ---------------- events ----------------
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
+  const a=b.dataset.act,v=b.dataset.v;
+  if(a==='create')enterRoom(rid(4).toUpperCase(),true);
+  else if(a==='join')enterRoom($('#cd').value,false);
+  else if(a==='home'){if(!net)render(true)}
+  else if(a==='leave')leaveRoom();
+  else if(a==='copy'){navigator.clipboard&&navigator.clipboard.writeText(code).then(()=>{b.textContent='คัดลอกแล้ว'},()=>{})}
+  else if(a==='mute'){muted=!muted;ls.set('mute',muted?'1':'0');render(true)}
+  else if(a==='ans')answer(+v);
+  else if(a==='shield'){shieldOn=!shieldOn;const p=myPl();if(mine.a&&S&&mine.a.k===S.k&&mine.a.v===1)setP({a:{...mine.a,s:shieldOn&&p&&p.sh>0?1:0}});render(true)}
+  else if(a==='rx')react(v);
+  else if(a==='addq')addQ();
+  else if(a==='delq'){setP({cq:(mine.cq||[]).filter((_,i)=>i!==+v)});render(true)}
+  else if(a==='h'&&host){
+    const d=b.dataset.d;
+    if(v==='hp')H.hp(+d);else if(v==='t')H.t(+d);else if(v==='cat')H.cat(d);else if(v==='sh')H.sh();else if(H[v])H[v]();
+    if(v==='start'||v==='next'||v==='skip')shieldOn=false;
+    hostTick();
+  }
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='qd')draft=e.target.value;
+  if(e.target.id==='nm'){ME.name=e.target.value;ls.set('name',cleanName(e.target.value))}
+  if(e.target.id==='cd')joinCode=e.target.value;
+});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter')return;
+  if(e.target.id==='qd'){e.preventDefault();addQ()}
+  if(e.target.id==='cd'){e.preventDefault();enterRoom(e.target.value,false)}
+});
+
+// ---------------- boot (กู้สถานะเมื่อรีโหลด) ----------------
+const hot=window.claude&&window.claude.hot;
+if(hot)hot.snapshot(()=>({id:ME.id,name:ME.name,code,cq:mine.cq,host:host||null,draft}));
+function start(d){
+  d=d||{};
+  if(typeof d.id==='string'){ME.id=d.id;ss.set('id',d.id);mine.id=d.id}
+  if(typeof d.name==='string')ME.name=d.name;
+  if(Array.isArray(d.cq))mine.cq=d.cq.filter(q=>typeof q==='string').slice(0,8);
+  if(typeof d.draft==='string')draft=d.draft;
+  render(true);
+  const c=typeof d.code==='string'&&d.code?d.code:ss.get('code');
+  let h=d.host;if(!h)try{h=JSON.parse(ss.get('host')||'null')}catch{}
+  if(c&&cleanName(ME.name)){joinCode=c;enterRoom(c,false,h&&okState(h)?h:null,true)}
+}
+hot&&hot.ready?hot.ready(start):start(hot&&hot.data);
+}
+</script>
+</body>
+</html>
