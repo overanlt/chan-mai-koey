@@ -23,9 +23,10 @@
 บน GitHub Pages เบราว์เซอร์ของเจ้าห้องจะทำหน้าที่เป็นตัวกลาง ผู้เล่นต่อกันตรงผ่าน WebRTC (ใช้ PeerJS และเซิร์ฟเวอร์จับคู่ฟรีของ PeerJS)
 
 1. push โค้ดขึ้น GitHub (branch `main`)
-2. ไปที่ **Settings → Pages → Build and deployment → Source** เลือก **GitHub Actions**
-3. workflow `.github/workflows/pages.yml` จะ deploy โฟลเดอร์ `public/` ให้เองทุกครั้งที่ push
-4. เปิดเล่นที่ `https://<ชื่อผู้ใช้>.github.io/<ชื่อ repo>/`
+2. ไปที่ **Settings → Pages → Build and deployment → Source** แล้วเลือกได้ทั้งสองแบบ
+   - **GitHub Actions** (แนะนำ): workflow `.github/workflows/pages.yml` จะ deploy โฟลเดอร์ `public/` ให้ทุกครั้งที่ push
+   - **Deploy from a branch** (`main`, `/ (root)`): ไฟล์ `index.html` ที่ราก repo จะพาไปที่เกมใน `public/` เอง
+3. เปิดเล่นที่ `https://<ชื่อผู้ใช้>.github.io/<ชื่อ repo>/`
 
 ข้อควรรู้ของโหมดนี้
 - ถ้าเจ้าห้องปิดหน้าเว็บ เกมจะค้างประมาณ 10–15 วินาที แล้วผู้เล่นคนอื่นจะรับเป็นเจ้าห้องแทนและเล่นต่อได้
@@ -50,6 +51,7 @@ deploy ได้ที่บริการที่รัน Node และร�
 - `public/index.html` หน้าเกมทั้งหมด (คำถาม, หน้าจอ, ตรรกะเกม) ไฟล์เดียว
 - `server.js` เสิร์ฟหน้าเกมและส่งต่อข้อมูลผู้เล่นในห้องผ่าน WebSocket (ไม่จำเป็นถ้าใช้ GitHub Pages)
 - `.github/workflows/pages.yml` deploy ขึ้น GitHub Pages อัตโนมัติ
+- `index.html` (ที่ราก) และ `.nojekyll` ใช้ตอนตั้ง Pages แบบ Deploy from a branch
 
 ตรรกะเกมทำงานในเบราว์เซอร์ของเจ้าห้อง เซิร์ฟเวอร์แค่กระจายข้อมูล หน้าเดียวกันนี้จึงใช้เป็น Claude artifact ได้ด้วย
 แก้หรือเพิ่มคำถามได้ที่ตัวแปร `CATS` ใน `public/index.html`
